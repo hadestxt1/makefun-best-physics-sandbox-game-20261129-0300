@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRASHYARD — Junkyard Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #1d2733;
+    color: #f2f2f2;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 10px 16px 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #ffb63d;
+  }
+  header p { margin: 0; color: #b9c4cf; font-size: 14px; }
+  #toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 16px 10px;
+  }
+  #toolbar button {
+    border: 2px solid #4a5a68;
+    background: #2c3a48;
+    color: #eef3f6;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #toolbar button:hover { background: #3a4c5d; }
+  #toolbar button.active {
+    background: #ffb63d;
+    border-color: #ffb63d;
+    color: #241a08;
+  }
+  #toolbar button[data-action] { background: #54432a; border-color: #7a6238; }
+  #stage { position: relative; width: 1280px; margin: 0 auto; }
+  #yard {
+    display: block;
+    width: 1280px;
+    height: 800px;
+    background: #dcefff;
+    cursor: crosshair;
+    border-top: 3px solid #0f1720;
+  }
+  #hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+  #score, #status {
+    background: rgba(15, 23, 32, 0.72);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #challenges {
+    list-style: none;
+    margin: 0;
+    padding: 8px 10px;
+    background: rgba(15, 23, 32, 0.72);
+    border-radius: 8px;
+    font-size: 13px;
+    max-width: 380px;
+  }
+  #challenges li { padding: 2px 0; color: #d7dee5; }
+  #challenges li.done { color: #7ee787; text-decoration: line-through; }
+  footer {
+    padding: 8px 16px 14px;
+    color: #8fa0ae;
+    font-size: 13px;
+  }
+  footer b { color: #c8d3dc; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRASHYARD</h1>
+  <p>A junkyard physics sandbox — build it, break it, launch it.</p>
+</header>
+<div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+<div id="stage">
+  <canvas id="yard"></canvas>
+  <div id="hud">
+    <div>
+      <span id="score">Score 0</span>
+      <span id="status">Playing</span>
+    </div>
+    <ul id="challenges"></ul>
+  </div>
+</div>
+<footer>
+  <b>How to play:</b> pick a tool, drag on the yard to lay beams, planks and
+  ropes, click to drop balls, wheels, crates, weights and eggs. Grab and drag
+  any part to move it. Release the wrecking ball with <b>R</b>, blow wind with
+  <b>W</b>, pause with <b>Space</b>, clear with <b>C</b>. Complete the three
+  challenges: bridge the gap, raise a sky tower, keep an egg whole.
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
